@@ -347,3 +347,16 @@ figcaption,.caption{display:flex;gap:16px;align-items:baseline;margin-top:14px;f
   figure,.trial-row{break-inside:avoid}
   .section{padding-block:36px}
 }
+
+/* pulsante Next grande */
+.chapter-nav{display:flex;flex-direction:column-reverse;gap:22px}
+.chapter-nav a.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 30px;text-align:left;background:var(--lime);color:var(--ink);padding:clamp(26px,4vw,56px);border:0;transition:background .2s}
+.chapter-nav a.next:hover{background:#d6ff8f}
+.chapter-nav a.next:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
+.chapter-nav a.next .nav-label{color:var(--ink);font-size:14px;font-weight:700;grid-column:1}
+.chapter-nav a.next .nav-title{font-size:clamp(30px,4.6vw,68px);line-height:1.04;grid-column:1}
+.chapter-nav a.next .go{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:clamp(58px,7vw,104px);height:clamp(58px,7vw,104px);border-radius:50%;background:var(--ink);color:var(--lime)}
+.chapter-nav a.next .go svg{width:46%;height:46%;transition:transform .2s}
+.chapter-nav a.next:hover .go svg{transform:translateX(5px)}
+.chapter-nav a.prev{gap:6px}.chapter-nav a.prev .nav-title{font-size:20px}
+@media(prefers-reduced-motion:reduce){.chapter-nav a.next,.chapter-nav a.next .go svg{transition:none}}
