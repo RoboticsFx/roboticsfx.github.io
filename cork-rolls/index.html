@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141512">
+<title>When the cork rolls | Chapter 6 | Mario Pagliarani</title>
+<meta name="description" content="Why the robot kept losing its grip on a fallen cork, and what fixed it.">
+<meta name="author" content="Mario Pagliarani">
+<link rel="canonical" href="https://roboticsfx.github.io/cork-rolls/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teaching AI to use its hands">
+<meta property="og:title" content="Chapter 6: When the cork rolls">
+<meta property="og:description" content="Why the robot kept losing its grip on a fallen cork, and what fixed it.">
+<meta property="og:url" content="https://roboticsfx.github.io/cork-rolls/">
+<meta property="og:image" content="https://roboticsfx.github.io/media/rolls-again.jpg">
+<meta property="og:image:width" content="896">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../chapters.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to chapter</a>
+<header class="site-head" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Teaching AI to use its hands</a>
+    <a class="small-link" href="../index.html">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="1.4"/></svg>
+      All chapters
+    </a>
+  </div>
+</header>
+<span id="main" tabindex="-1"></span>
+<main>
+<article>
+  <header class="wrap chapter-hero roll-title">
+    <div class="chapter-meta">
+      <span>Chapter 6</span>
+      <span class="date"><time datetime="2026-12-25">25 December 2026</time></span>
+    </div>
+    <h1>When the <em>cork rolls</em></h1>
+    <p class="lead">A cork is round. When it falls, it rolls. I didn’t want the arm to go back to the start every time it made a mistake.</p>
+  </header>
+
+  <figure class="wrap roll-photo">
+    <img src="../media/rolls-miss.jpg" width="1280" height="720" fetchpriority="high" alt="A white fingertip beside the fallen cork during a failed grasp, seen from the wrist.">
+    <figcaption><span class="fig-label">Afternoon</span>The gripper beside the cork during a failed session.</figcaption>
+  </figure>
+
+  <section class="wrap section split recovery">
+    <h2>Stop. Find it again. <em>Try here.</em></h2>
+    <div class="prose">
+      <p>I wanted the arm to retry wherever the cork had come to rest.</p>
+      <p>SAM 2.1 follows the cork at about 10 pictures per second. Qwen, a vision-language model running on my laptop, tells the software whether the cork is standing, lying down or held. Ordinary code decides what the arm does next.</p>
+      <p>At 13:50 and again at 14:00, the arm found the cork every time. Neither session worked. It couldn’t hold on to it.</p>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="wrap section">
+      <div class="data-heading">
+        <div>
+          <div class="eyebrow">The failed grasps</div>
+          <h2>One finger was <em>higher</em></h2>
+        </div>
+        <div class="prose">
+          <p>The hand was tilted. Its fingertips touched the cork at different heights. I compared the difference in height with whether the grasp held.</p>
+        </div>
+      </div>
+
+      <figure class="tilt-chart" aria-label="Grasps held for two ranges of fingertip height difference">
+        <div class="chart-key mono" aria-hidden="true">
+          <span>Fingertip height difference</span>
+          <span>Individual grasps</span>
+          <span>Held</span>
+        </div>
+        <div class="trial-row">
+          <div class="range">−4.5 to +1.7 mm</div>
+          <div class="trials" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="trial-score">4 <small>of</small> 4 <small>held</small></div>
+        </div>
+        <div class="trial-row failed">
+          <div class="range">+4.4 to +14.9 mm</div>
+          <div class="trials" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="trial-score">0 <small>of</small> 4 <small>held</small></div>
+        </div>
+        <figcaption><span class="fig-label">Fingertip height difference</span>Each circle is a grasp. Filled circles held the cork. Crossed circles did not.</figcaption>
+      </figure>
+
+      <div class="prose correction">
+        <p>There was a second problem. At the bottom of the movement, the arm stopped about 6 mm too high.</p>
+        <p>I changed the code to calculate the tilt for every grasp and read the motors to correct the height.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section split evening">
+    <figure>
+      <img src="../media/rolls-again.jpg" width="896" height="576" loading="lazy" alt="The wrist camera sees the cork lying on its side on the wooden desk that evening.">
+      <figcaption><span class="fig-label">Evening</span>Another approach, with the cork lying down.</figcaption>
+    </figure>
+    <div>
+      <div class="eyebrow">Checked on video</div>
+      <p class="runs">5 of 5 &nbsp; 3 of 3 &nbsp; 3 of 3</p>
+      <h2>11 out of 11 <em>held</em></h2>
+      <div class="prose">
+        <p>All 11 grasps were checked on video. The arm picked up the cork lying down every time.</p>
+      </div>
+      <p class="note">In one of those runs, the cork had rolled out of reach. A hand put it back before the cycle began.</p>
+    </div>
+  </section>
+
+  <div class="wrap closing">
+    <p class="turn">Could the robot know <em>before it moved</em> whether a grasp would work?</p>
+  </div>
+</article>
+</main>
+<div class="chapter-end">
+  <div class="wrap">
+    <div class="nav-progress mono">Chapter 6 of 7</div>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="prev" href="../on-its-own/index.html" rel="prev">
+        <span class="nav-label">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6" stroke="currentColor" stroke-width="1.4"/></svg>
+          Previous
+        </span>
+        <span class="nav-title">On its own</span>
+      </a>
+      <a class="next" href="../predicts-first/index.html" rel="next">
+        <span class="nav-label">
+          Next
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.4"/></svg>
+        </span>
+        <span class="nav-title">My robot predicts its own success before it moves</span>
+      </a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="../index.html">Teaching AI to use its hands</a>
+    <p class="small">Mario Pagliarani &nbsp; / &nbsp; Personal project.</p>
+    <a class="small-link" href="#top">Back to top
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+    </a>
+  </div>
+</footer>
+</body>
+</html>

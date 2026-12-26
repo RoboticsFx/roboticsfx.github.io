@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141512">
+<title>Learning to see | Chapter 4 | Mario Pagliarani</title>
+<meta name="description" content="A depth camera, 10 poses and the first real cork lifted off the desk.">
+<meta name="author" content="Mario Pagliarani">
+<link rel="canonical" href="https://roboticsfx.github.io/learning-to-see/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teaching AI to use its hands">
+<meta property="og:title" content="Chapter 4: Learning to see">
+<meta property="og:description" content="A depth camera, 10 poses and the first real cork lifted off the desk.">
+<meta property="og:url" content="https://roboticsfx.github.io/learning-to-see/">
+<meta property="og:image" content="https://roboticsfx.github.io/media/see-wrist.jpg">
+<meta property="og:image:width" content="896">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../chapters.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to chapter</a>
+<header class="site-head" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Teaching AI to use its hands</a>
+    <a class="small-link" href="../index.html">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="1.4"/></svg>
+      All chapters
+    </a>
+  </div>
+</header>
+<span id="main" tabindex="-1"></span>
+<main>
+<article>
+  <header class="wrap chapter-hero vision-title">
+    <div class="chapter-meta">
+      <span>Chapter 4</span>
+      <span class="date"><time datetime="2026-12-23">23</time> and <time datetime="2026-12-24">24 December 2026</time></span>
+    </div>
+    <h1>Learning <em>to see</em></h1>
+    <p class="lead">I put an Orbbec Gemini 305 above the desk. It’s a depth camera, so it measures the distance to what it sees.</p>
+  </header>
+
+  <section class="comparison" aria-label="Comparing the real arm with its model">
+    <div class="wrap comparison-inner">
+      <div class="pair">
+        <figure>
+          <span class="mono">Camera image</span>
+          <img src="../media/see-raw.jpg" width="456" height="700" fetchpriority="high" alt="The real arm and wooden desk photographed from above by the depth camera.">
+        </figure>
+        <figure>
+          <span class="mono">Model overlaid</span>
+          <img src="../media/see-fit.jpg" width="456" height="700" fetchpriority="high" alt="The same photograph with green dots outlining the robot’s 3D model over the real arm.">
+        </figure>
+      </div>
+      <p class="pair-note">The same photograph, twice. On the right, the green dots are the robot’s 3D model drawn over the real arm. I could compare where the software put each joint with where the camera saw it.</p>
+    </div>
+  </section>
+
+  <section class="wrap section split calibration">
+    <div class="prose">
+      <div class="eyebrow">23 and 24 December</div>
+      <h2>Back to the <em>bare desk</em></h2>
+      <p>With a white panel on the desk, most of the depth picture was empty. On the bare wooden desk, it was almost complete. I kept the wood and chose a wine cork as the object to pick up.</p>
+      <p>I moved the arm through 10 poses. The camera looked at each one, and the software worked out how much to correct the joint angles.</p>
+      <p>Even after those corrections, the error could be larger at the fingertips. That was where I needed the fingers to meet the cork.</p>
+    </div>
+    <dl class="measurements">
+      <div>
+        <dt>Largest joint correction, approximately</dt>
+        <dd>7 degrees</dd>
+      </div>
+      <div>
+        <dt>Typical error after correction</dt>
+        <dd>5 mm</dd>
+      </div>
+      <div>
+        <dt>Error at the fingertips, up to about</dt>
+        <dd>1 cm</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="night">
+    <div class="wrap section">
+      <div class="split first-grasp">
+        <figure>
+          <video controls playsinline muted preload="none" poster="../media/see-first.jpg" width="490" height="440" src="../media/see-first.mp4" aria-label="Silent video of the first real grasp. The arm lifts the cork, holds it and puts it back."></video>
+          <figcaption><span class="fig-label">First real grasp</span>Silent video, with my help at the start.</figcaption>
+        </figure>
+        <div class="prose">
+          <div class="eyebrow"><time datetime="2026-12-24T10:08">24 December / 10:08</time></div>
+          <h2>The cork came <em>off the desk</em></h2>
+          <p>I closed the gripper around the cork by hand. Then the arm squeezed, lifted the cork 8 cm, held it and put it back.</p>
+          <p>It was the first time the arm had picked up a real cork. It wasn’t an autonomous grasp. I’d still been the one to close the fingers around it.</p>
+        </div>
+      </div>
+
+      <div class="cork-close">
+        <figure>
+          <img src="../media/see-wrist.jpg" width="896" height="576" loading="lazy" alt="The wine cork held between the gripper’s white fingers against the wooden desk.">
+          <figcaption><span class="fig-label">From the wrist</span>The cork between the fingers.</figcaption>
+        </figure>
+        <p class="turn">Next, I wanted to take my hands away <em>before the grasp.</em></p>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+<div class="chapter-end">
+  <div class="wrap">
+    <div class="nav-progress mono">Chapter 4 of 7</div>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="prev" href="../digital-twin/index.html" rel="prev">
+        <span class="nav-label">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6" stroke="currentColor" stroke-width="1.4"/></svg>
+          Previous
+        </span>
+        <span class="nav-title">A copy of the robot in simulation</span>
+      </a>
+      <a class="next" href="../on-its-own/index.html" rel="next">
+        <span class="nav-label">
+          Next
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.4"/></svg>
+        </span>
+        <span class="nav-title">On its own</span>
+      </a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="../index.html">Teaching AI to use its hands</a>
+    <p class="small">Mario Pagliarani &nbsp; / &nbsp; Personal project.</p>
+    <a class="small-link" href="#top">Back to top
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+    </a>
+  </div>
+</footer>
+</body>
+</html>

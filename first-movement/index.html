@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141512">
+<title>Four failed calibrations, then it moved | Chapter 2 | Mario Pagliarani</title>
+<meta name="description" content="Six motors, four failed calibrations and the small script that got the robot arm moving.">
+<meta name="author" content="Mario Pagliarani">
+<link rel="canonical" href="https://roboticsfx.github.io/first-movement/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teaching AI to use its hands">
+<meta property="og:title" content="Chapter 2: Four failed calibrations, then it moved">
+<meta property="og:description" content="Six motors, four failed calibrations and the small script that got the robot arm moving.">
+<meta property="og:url" content="https://roboticsfx.github.io/first-movement/">
+<meta property="og:image" content="https://roboticsfx.github.io/media/move-wrist.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1097">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../chapters.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to chapter</a>
+<header class="site-head" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Teaching AI to use its hands</a>
+    <a class="small-link" href="../index.html">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="1.4"/></svg>
+      All chapters
+    </a>
+  </div>
+</header>
+<span id="main" tabindex="-1"></span>
+<main>
+<article>
+  <header class="wrap chapter-hero movement">
+    <div class="chapter-meta">
+      <span>Chapter 2</span>
+      <span class="date"><time datetime="2026-12-19">19</time> and <time datetime="2026-12-20">20 December 2026</time></span>
+    </div>
+    <div class="title-row">
+      <h1>Four failed calibrations, <em>then it moved</em></h1>
+      <p class="lead">The arm has six motors. When I scanned for them, only one answered.</p>
+    </div>
+  </header>
+
+  <div class="wrap split log section-bottom">
+    <figure class="log-photo">
+      <img src="../media/move-arm.jpg" width="1300" height="1406" fetchpriority="high" alt="The white SO-101 robot arm set up on the wooden desk.">
+      <figcaption><span class="fig-label">The setup</span>The arm on my desk.</figcaption>
+    </figure>
+
+    <div>
+      <section class="log-entry">
+        <div class="log-date"><time datetime="2026-12-19">19 December</time> / Motors</div>
+        <h2>One out of six</h2>
+        <div class="prose">
+          <p>The cable chain connecting the motors was disconnected. Once I connected it, all six answered the scan.</p>
+          <p>Now the software needed to know where each joint started and ended. That’s what calibration is for.</p>
+        </div>
+      </section>
+
+      <section class="log-entry">
+        <div class="log-date"><time datetime="2026-12-19">19 December</time> / Calibration</div>
+        <h2>Finding the middle</h2>
+        <div class="prose">
+          <p>The official procedure asks you to hold every joint near the middle of its range when you start. I tried four times. All four attempts failed.</p>
+          <p>The solution was a small script. For each joint, it records the position at one end of the range and then at the other. It works out the middle from those two positions.</p>
+          <p>That took the starting pose out of the procedure. I no longer had to hold all the joints in the middle at once.</p>
+          <p>The arm moved that same day.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="night">
+    <div class="wrap section split wide-right wrist-note">
+      <div class="prose">
+        <div class="eyebrow"><time datetime="2026-12-20">20 December</time></div>
+        <h2>The view from <em>the wrist</em></h2>
+        <p>I fixed the base to the desk and fitted the wrist camera. The first pictures were black. I’d left the protective film on the lens.</p>
+        <p>With the film off, I filmed the movement from the wrist. The gripper opened and the base turned 10 degrees each way.</p>
+      </div>
+      <figure>
+        <img src="../media/move-wrist.jpg" width="1600" height="1097" loading="lazy" alt="The wrist camera mounted above the gripper on a white bracket.">
+        <figcaption><span class="fig-label">Wrist camera</span>The camera sits on the white bracket above the fingers.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap closing">
+      <p class="turn">Next, I made a second arm that could follow the first one <em>in simulation.</em></p>
+    </div>
+  </section>
+</article>
+</main>
+<div class="chapter-end">
+  <div class="wrap">
+    <div class="nav-progress mono">Chapter 2 of 7</div>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="prev" href="../arm-arrives/index.html" rel="prev">
+        <span class="nav-label">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6" stroke="currentColor" stroke-width="1.4"/></svg>
+          Previous
+        </span>
+        <span class="nav-title">The arm arrives</span>
+      </a>
+      <a class="next" href="../digital-twin/index.html" rel="next">
+        <span class="nav-label">
+          Next
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.4"/></svg>
+        </span>
+        <span class="nav-title">A copy of the robot in simulation</span>
+      </a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="../index.html">Teaching AI to use its hands</a>
+    <p class="small">Mario Pagliarani &nbsp; / &nbsp; Personal project.</p>
+    <a class="small-link" href="#top">Back to top
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+    </a>
+  </div>
+</footer>
+</body>
+</html>
